@@ -1,3 +1,4 @@
+import pathlib import path
 import streamlit as st
 import pandas as pd
 import joblib
@@ -6,7 +7,8 @@ FEATURES = ["pclass", "sex", "age", "fare"]
 
 @st.cache_resource
 def load_model():
-    return joblib.load("model.joblib")
+    model_path = Path(__file__).parent / "model.joblib"
+    return joblib.load(model_path)
 
 
 st.title("Titanic Survival Predictor 🚢")
