@@ -45,8 +45,8 @@ if st.button("Predict"):
     except FileNotFoundError:
         st.error("Model file is missing. Please add model.joblib.")
 
-    except Exception:
-        st.error("Something went wrong. Please check the inputs.")
+    except Exception as e:
+    st.error(f"Error: {e}")
 
 st.caption(
     "Educational project using a Decision Tree trained "
